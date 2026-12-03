@@ -1,0 +1,284 @@
+/* ==========================================================================
+   CyberShield SME — "Softly" Warm Digital Living Room Design System
+   Warm Paper (#FDFCF8), Sage (#E8EFE8), Lavender (#EFEDF4), Coral (#FFB7B2)
+   ========================================================================== */
+
+:root {
+  --bg-paper: #fdfcf8;
+  --bg-sage: #e8efe8;
+  --bg-lavender: #efedf4;
+  --accent-coral: #ffb7b2;
+  --accent-coral-deep: #f48b84;
+
+  --text-primary: #292524;
+  --text-secondary: #57534e;
+  --text-muted: #78716c;
+  --border-stone: #e7e5e4;
+
+  --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-cursive: 'Reenie Beanie', cursive;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 34px -6px rgba(41, 37, 36, 0.09);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-paper);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.font-cursive {
+  font-family: var(--font-cursive);
+  font-weight: 400;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------- Softly Tactile Surfaces ---------------- */
+.liquid-window,
+.liquid-glass {
+  position: relative;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-stone);
+  border-radius: 2rem;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.liquid-glass-interactive:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.bento-tile {
+  border-radius: 2rem;
+  padding: 22px;
+  border: 1px solid rgba(41, 37, 36, 0.06);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.bento-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.tile-lavender {
+  background: var(--bg-lavender);
+}
+.tile-mint {
+  background: var(--bg-sage);
+}
+.tile-sky {
+  background: #edf2f7;
+}
+.tile-peach {
+  background: #ffeae8;
+}
+.tile-cream {
+  background: #faf5e8;
+}
+
+.glass-icon-3d {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px rgba(255, 183, 178, 0.4);
+}
+
+/* ---------------- Buttons ---------------- */
+.btn-glass-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: none;
+  background: var(--text-primary);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.94rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.btn-glass-primary:hover {
+  transform: scale(1.03);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-glass-coral {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: none;
+  background: var(--accent-coral);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.94rem;
+  cursor: pointer;
+  box-shadow: 0 8px 24px -4px rgba(255, 183, 178, 0.65);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.btn-glass-coral:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -4px rgba(255, 183, 178, 0.85);
+}
+
+.btn-glass-white,
+.btn-glass-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid #e7e5e4;
+  background: #ffffff;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.92rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.btn-glass-white:hover,
+.btn-glass-secondary:hover {
+  transform: translateY(-1px);
+  background: #fafaf9;
+}
+
+.glass-input {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 1rem;
+  background: #fafaf9;
+  border: 1px solid var(--border-stone);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.glass-input:focus {
+  background: #ffffff;
+  border-color: #a8a29e;
+}
+
+.glass-subcard {
+  border-radius: 1.5rem;
+  background: #ffffff;
+  border: 1px solid var(--border-stone);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ---------------- Low-Velocity Animations ---------------- */
+@keyframes floatBlob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 183, 178, 0.6);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 12px rgba(255, 183, 178, 0);
+  }
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up,
+.reveal-on-scroll {
+  animation: revealUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scenario card hover pastel shift */
+.scenario-card {
+  flex: 0 0 288px;
+  height: 160px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 20px;
+  border: 1px solid #f5f5f4;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease;
+}
+.scenario-card:hover {
+  transform: translateY(-3px);
+}
+.scenario-card:hover .scenario-text {
+  color: #e17b75;
+}
+
+@media (max-width: 900px) {
+  .nav-links-desktop {
+    display: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #292524 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

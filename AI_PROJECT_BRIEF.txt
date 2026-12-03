@@ -1,0 +1,90 @@
+================================================================================
+CYBERSHIELD FOR SMEs — COMPLETE AI CONTEXT & PROJECT BRIEF
+================================================================================
+Event / Problem: BizFest 2.0 — Technical Problem 3 ("Protecting a Digitally Connected Business")
+Workspace Path: d:\Shield
+Live Local URL: http://localhost:4000 (served by Express + built React SPA)
+
+1. WHAT THIS PROJECT IS
+-----------------------
+CyberShield for SMEs is a plain-language cybersecurity decision-support web app
+for non-technical Indian small and medium business (SME) owners/managers who
+have no dedicated security team. All money values are in Indian Rupees (INR:
+Rs / lakh / crore).
+
+2. WHY WE FOCUS ON THESE SPECIFIC PROBLEMS
+------------------------------------------
+A growing SME moving to cloud, web, mobile devices, and third-party apps faces
+everyday operational risks rather than exotic nation-state attacks. We focus
+first on the most common, high-impact SME risks:
+  1. Phishing-led account takeover (top entry point at 19% per IBM 2026)
+  2. Ransomware (halts Tally, billing, and daily operations)
+  3. Cloud misconfiguration (public links, weak/shared admin access)
+  4. Shadow AI data leak (staff pasting customer/GST data into free AI tools)
+  5. Third-party / vendor compromise (agencies/SaaS with excess permissions)
+Note: Users are NOT restricted to only these 5 — they can add any custom
+threat or use 1-click presets in the Assets & Threats module.
+
+3. CONNECTED USER FLOW & 5 MODULES
+----------------------------------
+Landing Page -> Login / Register (or 1-Click Demo User) -> 30s Quick Onboarding
+-> Assets & Threats -> Interactive AI Audit (Shadow AI & 1-Page Policy) ->
+5x5 Risk Dashboard -> Top-5 Fix Planner & 6-Month NIST Roadmap -> Phishing
+Checker -> Incident-Response Guide -> Re-Assessment Summary.
+
+All modules share one live backend data store (server/data/db.json).
+
+  - Module 1: Risk Assessment & Score (Live)
+    Assets, Threats, 5x5 Heat Map (Likelihood vs Impact), Threat Register,
+    Security Score out of 100.
+  - Module 2: Shadow AI & App Inventory + 1-Page Policy (Live)
+    3-step AI Audit (Discover -> Analyze -> Lock-In). Unapproved tools add
+    risk rows to the Threat Register and lower the Security Score. Generates a
+    printable/downloadable 1-page AI Safety Policy.
+  - Module 3: Fix Planner & 6-Month NIST CSF 2.0 Roadmap (Live)
+    Ranks Top-5 fixes by risk reduced per rupee spent. Shows editable INR
+    costs, Expected Annual Loss reduction, Payback time in months, Before/After
+    score, and a 6-month Govern/Identify/Protect/Detect/Respond/Recover plan.
+  - Module 4: Phishing Checker (Demo, Rule-Based)
+    Transparent text-rule checks (urgent language, odd links, lookalike sender,
+    password/OTP/UPI requests). NOT AI detection; awareness only.
+  - Module 5: Incident-Response Guide (Demo, Clickable Checklist)
+    Opens when a message is flagged; covers Detect, Contain, Recover,
+    Communicate, India's 1930 Cyber Helpline, and a customer notice template.
+
+4. SCORING & PAYBACK MATH (TEAM ASSUMPTIONS, NOT AN INDUSTRY STANDARD)
+---------------------------------------------------------------------
+  - Inherent Risk = Likelihood (1..5) x Impact (1..5)  [max 25]
+  - Control Effectiveness: None = 0%, Partial = 30%, Strong = 70%
+    (Vendor compromise after roadmap uses 50%)
+  - Residual Risk = Inherent x (1 - Control Effectiveness)
+  - Security Score = 100 x (1 - Total Residual / (Number of Risks x 25))
+  - Sample Demo Worked Example (5 risks, max 125):
+      Before: Residual 65.4 -> Score ~48 / 100
+      After:  Residual 24.9 -> Score ~80 / 100
+  - Expected Annual Loss = (Likelihood x 10% annual chance) x Owner's Incident
+    Loss Estimate (INR) x Remaining Exposure
+  - Payback = Fix Cost / Annual Loss Reduction
+
+5. HONESTY & TRANSPARENCY RULES
+-------------------------------
+  - Demo data is hypothetical; clearly labeled as Sample Demo Data.
+  - Scoring is our own assumption-based model, not an industry standard.
+  - Decision-support tool only; cannot guarantee immunity from breaches.
+  - IBM's Rs 25.5 crore average breach cost is an upper-bound reference
+    (includes large enterprises), not a typical SME loss.
+  - Phishing checker is rule-based for staff awareness only.
+
+6. TECH STACK & FILE MAP
+------------------------
+  - Backend (d:\Shield\server\src\):
+      index.js (Express + static SPA), store.js (JSON DB + scrypt auth),
+      scoring.js (metrics & payback), seed.js (sample SME), routes/auth.js,
+      routes/workspace.js
+  - Frontend (d:\Shield\client\src\):
+      styles/theme.css ("Softly" warm #FDFCF8 / #E8EFE8 / #EFEDF4 / #FFB7B2
+      + #A67C52 gold / #5B8DB3 teal), pages/LandingPage.jsx, pages/AuthPage.jsx,
+      components/AppShell.jsx, modules/* (OnboardingModule, AssetsThreatsModule,
+      ShadowAiModule, RiskDashboardModule, FixPlannerModule, RoadmapModule,
+      PhishingCheckerModule, IncidentGuideModule, ReassessmentModule).
+================================================================================
