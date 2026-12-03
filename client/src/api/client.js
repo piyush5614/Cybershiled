@@ -1,4 +1,9 @@
 const TOKEN_KEY = 'cybershield_sme_token';
+const API_BASE =
+  import.meta.env.VITE_API_URL ||
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+    ? '/api'
+    : 'https://cybershiled-5krm.onrender.com/api');
 
 export function getStoredToken() {
   return localStorage.getItem(TOKEN_KEY);
@@ -20,7 +25,7 @@ async function request(path, options = {}) {
     ...(options.headers || {}),
   };
 
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`${API_BASE}${path}`, {
     ...options,
     headers,
   });
